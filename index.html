@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle at 50% 30%, #fffdf2, #fff4c9 45%, #f8df91);
+
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+
+        /* =========================
+           INTRO SCREEN
+        ========================== */
+
+        #intro {
+            position: fixed;
+            inset: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(135deg, #fffaf0, #fff1c7);
+
+            z-index: 10;
+
+            transition: opacity 1.5s ease;
+        }
+
+
+        .intro-content {
+            padding: 30px;
+        }
+
+
+        .intro-content h1 {
+            margin-bottom: 15px;
+
+            font-size: 38px;
+            font-weight: normal;
+
+            color: #765321;
+        }
+
+
+        .intro-content p {
+            margin-bottom: 35px;
+
+            font-size: 18px;
+
+            color: #806b4a;
+        }
+
+
+        .open-button {
+            border: none;
+
+            padding: 15px 32px;
+
+            border-radius: 30px;
+
+            background: #d69b21;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            box-shadow:
+                0 8px 20px rgba(180, 130, 20, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .open-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 25px rgba(180, 130, 20, 0.35);
+        }
+
+
+        /* =========================
+           SUNFLOWER AREA
+        ========================== */
+
+        #garden {
+            display: none;
+
+            position: relative;
+
+            width: 350px;
+            height: 550px;
+        }
+
+
+        /* =========================
+           SUNFLOWER
+        ========================== */
+
+        .sunflower {
+            position: absolute;
+
+            width: 260px;
+            height: 500px;
+
+            left: 45px;
+            top: 25px;
+        }
+
+
+        /* =========================
+           STEM
+        ========================== */
+
+        .stem {
+            position: absolute;
+
+            width: 13px;
+            height: 330px;
+
+            left: 124px;
+            bottom: 35px;
+
+            background:
+                linear-gradient(
+                    to right,
+                    #3d7d35,
+                    #62a94f,
+                    #3d7d35
+                );
+
+            border-radius: 15px;
+
+            transform-origin: bottom;
+
+            transform: scaleY(0);
+
+            animation:
+                growStem 3s ease forwards 0.5s;
+        }
+
+
+        /* =========================
+           LEAVES
+        ========================== */
+
+        .leaf {
+            position: absolute;
+
+            width: 115px;
+            height: 55px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5d9f42,
+                    #83bd59
+                );
+
+            opacity: 0;
+
+            z-index: 2;
+        }
+
+
+        .leaf-left {
+            left: 18px;
+            bottom: 190px;
+
+            border-radius: 100% 0 100% 0;
+
+            transform:
+                rotate(-25deg)
+                scale(0);
+
+            animation:
+                growLeafLeft 1.5s ease forwards 2.5s;
+        }
+
+
+        .leaf-right {
+            right: 15px;
+            bottom: 270px;
+
+            border-radius: 0 100% 0 100%;
+
+            transform:
+                rotate(25deg)
+                scale(0);
+
+            animation:
+                growLeafRight 1.5s ease forwards 3s;
+        }
+
+
+        /* =========================
+           FLOWER HEAD
+        ========================== */
+
+        .flower-head {
+            position: absolute;
+
+            width: 230px;
+            height: 230px;
+
+            left: 15px;
+            top: 0;
+
+            transform:
+                scale(0)
+                rotate(-15deg);
+
+            transform-origin: center bottom;
+
+            animation:
+                flowerBloom 2.5s
+                cubic-bezier(.17,.67,.3,1.3)
+                forwards 3.8s;
+
+            z-index: 4;
+        }
+
+
+        /* =========================
+           PETALS
+        ========================== */
+
+        .petal {
+            position: absolute;
+
+            width: 68px;
+            height: 105px;
+
+            left: 81px;
+            top: 63px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #e9a817,
+                    #ffd84a,
+                    #e9a817
+                );
+
+            border-radius:
+                50% 50%
+                45% 45%;
+
+            transform-origin:
+                34px 52px;
+
+            box-shadow:
+                inset 0 0 8px rgba(160, 100, 0, 0.15);
+        }
+
+
+        .petal:nth-child(1) {
+            transform:
+                rotate(0deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(2) {
+            transform:
+                rotate(30deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(3) {
+            transform:
+                rotate(60deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(4) {
+            transform:
+                rotate(90deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(5) {
+            transform:
+                rotate(120deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(6) {
+            transform:
+                rotate(150deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(7) {
+            transform:
+                rotate(180deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(8) {
+            transform:
+                rotate(210deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(9) {
+            transform:
+                rotate(240deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(10) {
+            transform:
+                rotate(270deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(11) {
+            transform:
+                rotate(300deg)
+                translateY(-58px);
+        }
+
+        .petal:nth-child(12) {
+            transform:
+                rotate(330deg)
+                translateY(-58px);
+        }
+
+
+        /* =========================
+           SUNFLOWER CENTER
+        ========================== */
+
+        .center {
+            position: absolute;
+
+            width: 105px;
+            height: 105px;
+
+            left: 62px;
+            top: 62px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #4b2b0c 5%,
+                    #654015 30%,
+                    #3b230b 70%,
+                    #241506
+                );
+
+            box-shadow:
+                inset 0 0 15px rgba(0, 0, 0, 0.35),
+                0 3px 8px rgba(70, 40, 0, 0.25);
+
+            z-index: 10;
+
+            transform: scale(0);
+
+            animation:
+                centerBloom 1.3s ease forwards 5.2s;
+        }
+
+
+        /* =========================
+           SEED DETAILS
+        ========================== */
+
+        .seed {
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            background: #9a6a24;
+
+            border-radius: 50%;
+
+            z-index: 11;
+        }
+
+
+        .seed:nth-child(1) {
+            left: 25px;
+            top: 30px;
+        }
+
+        .seed:nth-child(2) {
+            left: 55px;
+            top: 20px;
+        }
+
+        .seed:nth-child(3) {
+            left: 78px;
+            top: 35px;
+        }
+
+        .seed:nth-child(4) {
+            left: 35px;
+            top: 60px;
+        }
+
+        .seed:nth-child(5) {
+            left: 70px;
+            top: 75px;
+        }
+
+        .seed:nth-child(6) {
+            left: 48px;
+            top: 45px;
+        }
+
+        .seed:nth-child(7) {
+            left: 80px;
+            top: 55px;
+        }
+
+        .seed:nth-child(8) {
+            left: 25px;
+            top: 80px;
+        }
+
+
+        /* =========================
+           GROUND
+        ========================== */
+
+        .ground {
+            position: absolute;
+
+            width: 220px;
+            height: 15px;
+
+            left: 65px;
+            bottom: 18px;
+
+            background:
+                radial-gradient(
+                    ellipse,
+                    #a87938,
+                    #d2a45d
+                );
+
+            border-radius: 50%;
+
+            opacity: 0;
+
+            animation:
+                groundAppear 1s ease forwards 1s;
+        }
+
+
+        /* =========================
+           SUNLIGHT
+        ========================== */
+
+        .sun {
+            position: fixed;
+
+            width: 400px;
+            height: 400px;
+
+            top: -230px;
+            right: -170px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 220, 80, 0.5),
+                    rgba(255, 220, 80, 0)
+                );
+
+            animation:
+                sunlight 5s ease-in-out infinite alternate;
+        }
+
+
+        /* =========================
+           ANIMATIONS
+        ========================== */
+
+        @keyframes growStem {
+
+            from {
+                transform: scaleY(0);
+            }
+
+            to {
+                transform: scaleY(1);
+            }
+
+        }
+
+
+        @keyframes growLeafLeft {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    rotate(-25deg)
+                    scale(0);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    rotate(-25deg)
+                    scale(1);
+            }
+
+        }
+
+
+        @keyframes growLeafRight {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    rotate(25deg)
+                    scale(0);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    rotate(25deg)
+                    scale(1);
+            }
+
+        }
+
+
+        @keyframes flowerBloom {
+
+            0% {
+                transform:
+                    scale(0)
+                    rotate(-15deg);
+            }
+
+            60% {
+                transform:
+                    scale(1.08)
+                    rotate(5deg);
+            }
+
+            100% {
+                transform:
+                    scale(1)
+                    rotate(0deg);
+            }
+
+        }
+
+
+        @keyframes centerBloom {
+
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+
+        }
+
+
+        @keyframes groundAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        @keyframes sunlight {
+
+            from {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+
+            to {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =========================
+           PHONE
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            .intro-content h1 {
+                font-size: 30px;
+            }
+
+            .intro-content p {
+                font-size: 16px;
+            }
+
+            #garden {
+                transform: scale(0.78);
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- INTRO SCREEN -->
+
+    <div id="intro">
+
+        <div class="intro-content">
+
+            <h1>I made something for you...</h1>
+
+            <p>
+                A little surprise.
+            </p>
+
+            <button
+                class="open-button"
+                onclick="openSurprise()">
+
+                Open Your Surprise
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUNLIGHT -->
+
+    <div class="sun"></div>
+
+
+    <!-- SUNFLOWER -->
+
+    <div id="garden">
+
+        <div class="ground"></div>
+
+
+        <div class="sunflower">
+
+
+            <!-- STEM -->
+
+            <div class="stem"></div>
+
+
+            <!-- LEAVES -->
+
+            <div class="leaf leaf-left"></div>
+
+            <div class="leaf leaf-right"></div>
+
+
+            <!-- FLOWER -->
+
+            <div class="flower-head">
+
+
+                <!-- PETALS -->
+
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+
+
+                <!-- CENTER -->
+
+                <div class="center">
+
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+                    <div class="seed"></div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function openSurprise() {
+
+            const intro =
+                document.getElementById("intro");
+
+            const garden =
+                document.getElementById("garden");
+
+
+            intro.style.opacity = "0";
+
+
+            setTimeout(function() {
+
+                intro.style.display = "none";
+
+                garden.style.display = "block";
+
+            }, 1500);
+
+        }
+
+    </script>
+
+
+</body>
+</html>
+```
